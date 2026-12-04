@@ -3,7 +3,10 @@ add_library(sailfish_core STATIC
         core/capture/gsr_ipc.cpp
         core/capture/gsr_ipc.h
         core/capture/recorder.cpp
-        core/capture/recorder.h)
+        core/capture/recorder.h
+        core/capture/gsr_process.cpp
+        core/capture/gsr_process.h
+)
 
 target_include_directories(sailfish_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(sailfish_core PUBLIC nlohmann_json::nlohmann_json)
