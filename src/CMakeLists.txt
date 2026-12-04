@@ -1,0 +1,10 @@
+add_library(sailfish_core STATIC
+        core/util/unique_fd.h
+        core/capture/gsr_ipc.cpp
+        core/capture/gsr_ipc.h)
+
+target_include_directories(sailfish_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(sailfish_core PUBLIC nlohmann_json::nlohmann_json)
+
+add_executable(sailfish main.cpp)
+target_link_libraries(sailfish PRIVATE sailfish_core)
