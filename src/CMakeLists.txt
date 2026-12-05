@@ -13,5 +13,7 @@ add_library(sailfish_core STATIC
 target_include_directories(sailfish_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(sailfish_core PUBLIC nlohmann_json::nlohmann_json)
 
-add_executable(sailfish main.cpp)
+add_executable(sailfish main.cpp
+        core/games/game_detector.cpp
+        core/games/game_detector.h)
 target_link_libraries(sailfish PRIVATE sailfish_core)
