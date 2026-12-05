@@ -2,6 +2,11 @@
 
 #include <iostream>
 
+Recorder::Recorder(const std::vector<std::string>& args, const std::string& socket_path)
+    : gsr_{ args },
+    ipc_{ socket_path },
+    worker_{ [this](const std::stop_token& stop) { run(stop); }} {}
+
 void Recorder::request_save(int seconds) {
     std::lock_guard<std::mutex> lock(mutex_);
     pending_.emplace(seconds);
