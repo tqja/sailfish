@@ -14,12 +14,8 @@ int main() {
     const std::filesystem::path socket_path{ std::filesystem::path{runtime_dir} / "gsr.sock" };
 
     const RecorderConfig config{
-        "portal",
-        "default_output",
-        60,
-        30,
-        "/home/tja/Videos/rec",
-        socket_path };
+        .output_dir = "/home/tja/Videos/rec",
+        .socket_path = socket_path };
 
     try {
         Recorder recorder{ config };
