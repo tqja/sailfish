@@ -6,6 +6,8 @@ add_library(sailfish_core STATIC
         core/capture/recorder.h
         core/capture/gsr_process.cpp
         core/capture/gsr_process.h
+        core/capture/recorder_config.cpp
+        core/capture/recorder_config.h
 )
 
 target_include_directories(sailfish_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

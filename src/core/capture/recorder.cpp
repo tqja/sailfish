@@ -1,10 +1,11 @@
 #include "recorder.h"
+#include "recorder_config.h"
 
 #include <iostream>
 
-Recorder::Recorder(const std::vector<std::string>& args, const std::string& socket_path)
-    : gsr_{ args },
-    ipc_{ socket_path },
+Recorder::Recorder(const RecorderConfig& config)
+    : gsr_{ build_args(config) },
+    ipc_{ config.socket_path.string() },
     worker_{ [this](const std::stop_token& stop) { run(stop); }} {}
 
 void Recorder::request_save(int seconds) {

@@ -1,28 +1,34 @@
-#include "core/capture/gsr_ipc.h"
-#include "core/util/unique_fd.h"
-
-#include <fcntl.h>
+#include <cstdlib>
 #include <iostream>
 #include <string>
-#include <string_view>
-#include <sys/socket.h>
 
 #include "core/capture/recorder.h"
+#include "core/capture/recorder_config.h"
 
 int main() {
     const char* runtime_dir{ std::getenv("XDG_RUNTIME_DIR") };
-    const std::string socket_path{ std::string{runtime_dir} + "/gsr.sock" };
+    if (runtime_dir == nullptr) {
+        std::cerr << "XDG_RUNTIME_DIR not set\n";
+        return 1;
+    }
+    const std::filesystem::path socket_path{ std::filesystem::path{runtime_dir} / "gsr.sock" };
 
-    GsrIpc gsr{socket_path};
-    std::filesystem::path clip{};
-
-    Recorder recorder{socket_path};
+    const RecorderConfig config{
+        "portal",
+        "default_output",
+        60,
+        30,
+        "/home/tja/Videos/rec",
+        socket_path };
 
     try {
-        recorder.request_save(15);
-        recorder.request_save(5);
+        Recorder recorder{ config };
+
+        std::cin.get();
+        recorder.request_save(12);
         std::cin.get();
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
+        return 1;
     }
 }

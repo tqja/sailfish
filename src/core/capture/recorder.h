@@ -10,10 +10,11 @@
 
 #include "gsr_ipc.h"
 #include "gsr_process.h"
+#include "recorder_config.h"
 
 class Recorder {
 public:
-    explicit Recorder(const std::vector<std::string>& args, const std::string& socket_path);
+    explicit Recorder(const RecorderConfig& config);
 
     void request_save(int seconds);
 
