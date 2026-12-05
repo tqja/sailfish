@@ -18,7 +18,7 @@ int main() {
     }
 
     const std::filesystem::path output_dir{ std::filesystem::path{home_dir} / "Videos" / "sailfish" };
-    const std::filesystem::path state_dir{ std::filesystem::path{home_dir} / ".local" / "state" / "sailfish" / "portal" };
+    const std::filesystem::path state_dir{ std::filesystem::path{home_dir} / ".local" / "state" / "sailfish" };
     const std::filesystem::path socket_path{ std::filesystem::path{runtime_dir} / "gsr.sock" };
 
     const std::string game_id{ "steam-730" };
