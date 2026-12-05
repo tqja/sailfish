@@ -1,6 +1,5 @@
 #include <cstdlib>
 #include <iostream>
-#include <string>
 
 #include "core/capture/recorder.h"
 #include "core/capture/recorder_config.h"
@@ -11,6 +10,7 @@ int main() {
         std::cerr << "HOME not set\n";
         return 1;
     }
+
     const char* runtime_dir{ std::getenv("XDG_RUNTIME_DIR") };
     if (runtime_dir == nullptr) {
         std::cerr << "XDG_RUNTIME_DIR not set\n";
@@ -18,14 +18,18 @@ int main() {
     }
 
     const std::filesystem::path output_dir{ std::filesystem::path{home_dir} / "Videos" / "sailfish" };
+    const std::filesystem::path state_dir{ std::filesystem::path{home_dir} / ".local" / "state" / "sailfish" / "portal" };
     const std::filesystem::path socket_path{ std::filesystem::path{runtime_dir} / "gsr.sock" };
 
-    const RecorderConfig config {
-        .output_dir = output_dir,
-        .socket_path = socket_path
-    };
+    const std::string game_id{ "steam-730" };
 
     try {
+        const RecorderConfig config {
+            .output_dir = output_dir,
+            .socket_path = socket_path,
+            .portal_token_path = token_path(state_dir, game_id)
+        };
+
         Recorder recorder{ config };
 
         std::cin.get();
